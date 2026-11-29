@@ -11,22 +11,23 @@ async function signUp(req, res) {
     if (!username || !password) return res.status(400).json({ message: "Username and password are required.", });
 
     //this statement uses regex to validate the password which should have alphabetic letter, number and symbol;
-    if (password.length < 8 ||
+    /*if (password.length < 8 ||
       !/[a-zA-Z]/.test(password) ||
       !/[0-9]/.test(password) ||
       !/[!@#$%^&*(),.?":{}|<>]/.test(password))
       return res.status(400).json({ message: "The password should follows the following rules: \n - Password must be more than or equal 8 characters \n - Password must have letter(a-Z) \n - Password must have symbols (@#$%^&*(),.?:)", });
+    */
 
     // this is regex to validate the entered email
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ message: 'Please provide a valid email address.', })
+    //if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ message: 'Please provide a valid email address.', })
 
     const user = await User.create({
       username,
       hashedPassword: await bcrypt.hash(password, 12),
-      phoneNumber,
-      resetPasswordExpires,
-      resetPasswordExpires,
-      role,
+      //phoneNumber,
+      //resetPasswordExpires,
+      //resetPasswordExpires,
+      //role,
     });
 
     const { _id, createdAt, updatedAt } = user;

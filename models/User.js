@@ -7,12 +7,19 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
       trim: true,
-      lowercase:true
+      lowercase: true
     },
     hashedPassword: {
       type: String,
       required: true
     },
+    email: { type: String },
+    //email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    phoneNumber: { type: String },
+    isVerified: { type: Boolean, default: false },
+    resetPasswordToken: { type: String, default: null },
+    resetPasswordExpires: { type: Date, default: null },
+    role: { type: String, enum: ['admin', 'tech', 'customer'], default: 'customer' },
   },
   { timestamps: true },
 );

@@ -15,14 +15,6 @@ const ticketSchema = new mongoose.Schema({
         type: String,
         maxLength:50
     },
-    email:{
-        type: String,
-        required:true
-    },
-    contactNumber:{
-        type:Number,
-        required: true
-    },
     severity:{
         type: String,
         enum:['Low','Moderate','High'],

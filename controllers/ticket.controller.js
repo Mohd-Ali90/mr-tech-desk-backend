@@ -60,8 +60,6 @@ const updatedTicket = await Ticket.findByIdAndUpdate(req.params.ticketId,{
     title: req.body.title,
     description: req.body.description,
     affectedDevice: req.body.affectedDevice,
-    email: req.body.emal,
-    contactNumber: req.body.contactNumber,
     severity: req.body.severity,
     supportingLink: req.body.supportingLink,
     isApproved: req.body.isApproved,

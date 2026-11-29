@@ -200,7 +200,7 @@ async function updateUser(req, res) {
 
     const updatedUser = await User.findByIdAndUpdate(req.params.userId, {
       username: req.body.username,
-      password: req.body.password,
+      hashedPassword: await bcrypt.hash(req.body.password, 12),
       email: req.body.email,
       phoneNumber: req.body.phoneNumber,
       role: req.body.role

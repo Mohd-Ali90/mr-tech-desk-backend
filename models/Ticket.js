@@ -32,7 +32,9 @@ const ticketSchema = new mongoose.Schema({
         type:String
     },
     isApproved:{
-        type:Boolean
+        type: String,
+        enum:['Pending','Approved','Rejected'],
+        default:'Pending'
     },
     status:{
         type: String,

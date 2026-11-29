@@ -16,7 +16,7 @@ async function signUp(req, res) {
       !/[0-9]/.test(password) ||
       !/[!@#$%^&*(),.?":{}|<>]/.test(password))
       return res.status(400).json({ message: "The password should follows the following rules: \n - Password must be more than or equal 8 characters \n - Password must have letter(a-Z) \n - Password must have symbols (@#$%^&*(),.?:)", });
-    
+
 
     // this is regex to validate the entered email
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ message: 'Please provide a valid email address.', })
@@ -25,10 +25,10 @@ async function signUp(req, res) {
       username,
       hashedPassword: await bcrypt.hash(password, 12),
       email,
+      //role,
       //phoneNumber,
       //resetPasswordExpires,
       //resetPasswordExpires,
-      //role,
     });
 
     const { _id, createdAt, updatedAt } = user;
@@ -188,6 +188,8 @@ async function recoverPassword(req, res) {
     });
   }
 }
+
+async function updateUser(req, res) {}
 
 module.exports = {
   signUp,

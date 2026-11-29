@@ -122,6 +122,16 @@ async function deleteOneReply(req,res){
     }
 }
 
+async function getMyTickets(req, res){
+    try{
+     const authorId = req.user._id
+     const myTickets = await Ticket.find({author:authorId})
+     res.status(200).json(myTickets)
+    }catch(err){
+    console.log(err)
+    }
+}
+
 module.exports = {
     createTicket,
     getAllTickets,
@@ -129,5 +139,6 @@ module.exports = {
     updateOneTicket,
     deleteOneTicket,
     createOneReply,
-    deleteOneReply
+    deleteOneReply,
+    getMyTickets
 }

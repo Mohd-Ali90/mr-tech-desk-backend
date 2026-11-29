@@ -248,7 +248,6 @@ async function deleteUser(req, res) {
 
 }
 
-async function createUser(req, res) { }
 
 module.exports = {
   signUp,

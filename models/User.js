@@ -13,9 +13,8 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true
     },
-    email: { type: String },
-    //email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    phoneNumber: { type: String },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    phoneNumber: { type: Number, default: 0 },
     isVerified: { type: Boolean, default: false },
     resetPasswordToken: { type: String, default: null },
     resetPasswordExpires: { type: Date, default: null },

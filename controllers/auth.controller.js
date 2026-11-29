@@ -1,18 +1,32 @@
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
+const transporter = '';
 
 async function signUp(req, res) {
   try {
-    const { username, password } = req.body;
+    const { username, password, email } = req.body;
 
     // Validation
-    if (!username || !password) return res.status(400).json({message: "Username and password are required.",});
-    if (password.length < 6) return res.status(400).json({message: "Password must be more than 6 characters",});
+    if (!username || !password) return res.status(400).json({ message: "Username and password are required.", });
+
+    //this statement uses regex to validate the password which should have alphabetic letter, number and symbol;
+    if (password.length < 8 ||
+      !/[a-zA-Z]/.test(password) ||
+      !/[0-9]/.test(password) ||
+      !/[!@#$%^&*(),.?":{}|<>]/.test(password))
+      return res.status(400).json({ message: "The password should follows the following rules: \n - Password must be more than or equal 8 characters \n - Password must have letter(a-Z) \n - Password must have symbols (@#$%^&*(),.?:)", });
+
+    // this is regex to validate the entered email
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ message: 'Please provide a valid email address.', })
 
     const user = await User.create({
       username,
       hashedPassword: await bcrypt.hash(password, 12),
+      phoneNumber,
+      resetPasswordExpires,
+      resetPasswordExpires,
+      role,
     });
 
     const { _id, createdAt, updatedAt } = user;
@@ -28,9 +42,17 @@ async function signUp(req, res) {
       });
     }
     if (err.code === 11000) {
-      return res.status(409).json({
-        message: "Username already exists",
-      });
+      if (err.keyValue.username) {
+        return res.status(409).json({
+          message: "Username already exists",
+        });
+      }
+
+      if (err.keyValue.email) {
+        return res.status(409).json({
+          message: "Email already exists",
+        });
+      }
     }
 
     return res.status(500).json({
@@ -48,7 +70,7 @@ async function signIn(req, res) {
         message: "Username and password are required.",
       });
     }
-    const user = await User.findOne({ username:username.toLowerCase().trim() });
+    const user = await User.findOne({ username: username.toLowerCase().trim() });
     if (!user) {
       return res.status(401).json({ message: "Invalid credentials." });
     }
@@ -95,11 +117,69 @@ async function verifyUser(req, res) {
     }
 
     return res.status(200).json({
-        _id: user._id,
-        username: user.username,
+      _id: user._id,
+      username: user.username,
+      email: user.email,
+      isVerified: user.isVerified,
+      role: user.role,
     });
   } catch (err) {
     console.error(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+}
+
+async function sendVerificationEmail(req, res) {
+  try {
+    //check that the user exist in db
+    const user = await verifyUser(req, res);
+
+    if (user.isVerified) {
+      return res.status(400).json({ message: "Email is already verified" });
+    }
+
+    //generate the email verification token 
+    const payload = { email: user.email, _id: user._id };
+    const resetPasswordToken = jwt.sign(payload, process.env.JWT_SECRET, {
+      expiresIn: "1h",
+    });
+    const resetPasswordExpires = Date.now() + (60 * 60 * 1000);
+
+    const updatedUser = await User.findByIdAndUpdate(user._id, {
+      username: user.username,
+      hashedPassword: user.hashedPassword,
+      email: user.email,
+      phoneNumber: user.phoneNumber,
+      isVerified: user.isVerified,
+      resetPasswordToken: resetPasswordToken,
+      resetPasswordExpires: resetPasswordExpires,
+      role: user.role,
+    });
+
+    //construct the verification link
+
+    const verificationLink = `${process.env.BACKEND_URL}/auth/verifyEmail/${updatedUser.resetPasswordToken}`
+
+    // /constructed email
+
+
+  } catch (err) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+}
+
+async function recoverPassword(req, res) {
+  try {
+
+  } catch (err) {
+    console.log(err);
 
     return res.status(500).json({
       message: "Internal Server Error",
@@ -111,4 +191,5 @@ module.exports = {
   signUp,
   signIn,
   verifyUser,
+  sendVerificationEmail,
 };

@@ -5,7 +5,7 @@ const transporter = '';
 
 async function signUp(req, res) {
   try {
-    const { username, password, email } = req.body;
+    const { username, password, email, role, phoneNumber } = req.body;
 
     // Validation
     if (!username || !password) return res.status(400).json({ message: "Username and password are required.", });
@@ -25,8 +25,8 @@ async function signUp(req, res) {
       username,
       hashedPassword: await bcrypt.hash(password, 12),
       email,
-      //role,
-      //phoneNumber,
+      role,
+      phoneNumber,
       //resetPasswordExpires,
       //resetPasswordExpires,
     });
@@ -86,7 +86,7 @@ async function signIn(req, res) {
     }
 
     // Construct the payload
-    const payload = { username: user.username, _id: user._id };
+    const payload = { username: user.username, _id: user._id, role: user.role };
 
 
     const accessToken = jwt.sign(payload, process.env.JWT_SECRET, {
@@ -97,6 +97,7 @@ async function signIn(req, res) {
       user: {
         _id: user._id,
         username: user.username,
+        role: user.role
       },
     });
   } catch (err) {
@@ -189,11 +190,71 @@ async function recoverPassword(req, res) {
   }
 }
 
-async function updateUser(req, res) {}
+async function updateUser(req, res) {
+  try {
+    const foundUser = await User.findById(req.params.userId)
+
+    if (!foundUser) {
+      return res.status(404).json({ message: 'User Not Found.' })
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(req.params.userId, {
+      username: req.body.username,
+      password: req.body.password,
+      email: req.body.email,
+      phoneNumber: req.body.phoneNumber,
+      role: req.body.role
+    }, { returnDocument: 'after', runValidators: true })
+
+    return res.status(200).json(updatedUser)
+
+  } catch (err) { console.log(err) }
+
+}
+
+async function getAllUsers(req, res) {
+  try {
+    const allUsers = await User.find();
+    return res.status(200).json(allUsers);
+  } catch (err) { console.log(err) }
+}
+
+async function getOneUser(req, res) {
+  try {
+    const foundUser = await User.findById(req.params.userId);
+
+    if (!foundUser) {
+      return res.status(404).json({ message: 'User Not Found.' })
+    }
+
+    return res.status(200).json({ foundUser });
+
+  } catch (err) { console.log(err) }
+}
+
+async function deleteUser(req, res) {
+  try {
+    const foundUser = await User.findById(req.params.userId);
+
+    if (!foundUser) {
+      return res.status(404).json({ message: 'User Not Found.' })
+    }
+
+    await User.findByIdAndDelete(req.params.userId);
+
+    return res.sendStatus(204);
+
+  } catch (err) { console.log(err) }
+
+}
 
 module.exports = {
   signUp,
   signIn,
   verifyUser,
   sendVerificationEmail,
+  updateUser,
+  getAllUsers,
+  getOneUser,
+  deleteUser
 };

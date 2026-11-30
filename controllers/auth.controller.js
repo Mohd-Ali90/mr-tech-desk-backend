@@ -124,7 +124,7 @@ async function verifyUser(req, res) {
       username: user.username,
       // email: user.email,
       // isVerified: user.isVerified,
-      // role: user.role,
+      role: user.role,
     });
   } catch (err) {
     console.error(err);

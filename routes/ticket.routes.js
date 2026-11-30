@@ -2,15 +2,17 @@ const router = require('express').Router()
 const verifyToken = require('../middleware/verifyToken')
 const ticketController = require('../controllers/ticket.controller')
 const {standardLimiter} = require('../middleware/rateLimiters')
+const checkRole = require('../middleware/checkRole')
+
 
 
 router.post('/', verifyToken, standardLimiter, ticketController.createTicket)
 
-router.get('/'  ,ticketController.getAllTickets)
+router.get('/', verifyToken, checkRole.checkTech, ticketController.getAllTickets)
 
 router.get('/:ticketId', verifyToken , ticketController.getOneTicket)
 
-router.put('/:ticketId', verifyToken , ticketController.updateOneTicket)
+router.put('/:ticketId', verifyToken, checkRole.checkTech , ticketController.updateOneTicket)
 
 router.delete('/:ticketId', verifyToken, ticketController.deleteOneTicket)
 

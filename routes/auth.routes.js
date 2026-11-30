@@ -9,13 +9,14 @@ router.post("/sign-in", authController.signIn);
 
 router.get("/", verifyToken, checkRole.checkAdmin, authController.getAllUsers);
 
+router.get("/me", verifyToken, authController.verifyUser);
+
 router.get("/:userId", verifyToken, checkRole.checkAdmin, authController.getOneUser);
 
 router.put("/:userId", verifyToken, checkRole.checkAdmin, authController.updateUser);
 
 router.delete("/:userId", verifyToken, checkRole.checkAdmin, authController.deleteUser);
 
-router.get("/me", verifyToken, authController.verifyUser);
 
 
 

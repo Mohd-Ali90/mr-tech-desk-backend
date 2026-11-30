@@ -1,8 +1,8 @@
-# Project Name Backend API
+# Mr. Tech Desk Backend API
 
 ## Overview
 
-This repository contains the Node.js, Express and MongoDB backend for **Project Name**.
+This repository contains the Node.js, Express and MongoDB backend for **Mr. Tech Desk**.
 
 ## Related Links
 
@@ -20,8 +20,6 @@ This repository contains the Node.js, Express and MongoDB backend for **Project 
 - bcrypt
 - dotenv
 - Morgan
-- Jest
-- Supertest
 
 
 ## Features
@@ -34,25 +32,36 @@ This repository contains the Node.js, Express and MongoDB backend for **Project 
 - MongoDB relationships
 - Rate Limiting
 - Clear Error Handling with proper status codes
-- Search and filtering
-- Automated API tests
 - Role-based or ownership-based authorization
-- Any other features you want to highlight
 
 
 ## Project Structure
 
 ```text
-server/
-├── .github/
-├── config/
-├── controllers/
-├── middleware/
-├── models/
-├── routes/
-├── tests/
-├── app.js
-└── server.js
+|   .env
+|   .gitignore
+|   package-lock.json
+|   package.json
+|   README.md
+|   server.js
+|   
++---config
+|       db.js
+|       
++---controllers
+|       auth.controller.js
+|       ticket.controller.js
+|       
++---middleware
+|       checkRole.js
+|       rateLimiters.js
+|       validateObjectId.js
+|       verifyToken.js
+|       
++---models
+|       Reply.js
+|       Ticket.js
+|       User.js
 ```
 
 ### Folder Responsibilities
@@ -64,8 +73,6 @@ server/
 | `middleware`  | Authentication, validation and error middleware |
 | `models`      | Mongoose schemas and models                     |
 | `routes`      | Express route definitions                       |
-| `tests`       | Automated tests                                 |
-| `app.js`      | Express application configuration               |
 | `server.js`   | Database connection and server startup          |
 
 ## Getting Started
@@ -120,21 +127,32 @@ http://localhost:3000
 
 ### User
 
-| Field       | Type   | Rules                       |
-| ----------- | ------ | --------------------------- |
-| `username`  | String | Required, unique, trimmed   |
-| `email`     | String | Required, unique, lowercase |
-| `password`  | String | Required, hashed            |
-| `role`      | String | `user` or `admin`           |
-| `createdAt` | Date   | Generated automatically     |
-| `updatedAt` | Date   | Generated automatically     |
+| Field         | Type   | Rules                             |
+|---------------|--------|-----------------------------------|
+| "username"    | String | required , unique,trimmed         |
+| "password"    | String | required                          |
+| "email"       | String | required, unique, lowcase,trimmed |
+| "phoneNumber" | Number | default:0                         |
+| "role"        | String | admin or tech or customer         |
 
-One table for each model
+### Ticket
+
+| Field            | Type     | Rules                            |
+|------------------|----------|----------------------------------|
+| "title"          | String   | required, trimmed, maxLength: 50 |
+| "description"    | String   | required, maxLength:200          |
+| "affectedDevice" | String   | maxLength:50                     |
+| "severity"       | String   | Low or Moderate or High          |
+| "supportingLink" | String   | -                                |
+| "isApproved"     | String   | Pending or Approved or Rejected  |
+| "status"         | String   | Open or Closed                   |
+| "author"         | ObjectId | ref User                         |
+
 
 
 ## Entity Relationships
 
-Add your ERD image here:
+![ERD diagram](image.png)
 
 
 
@@ -154,17 +172,32 @@ https://your-deployed-api.com
 
 ## Endpoints
 
-### Products
+### Tickets
 
-| Method   | Endpoint                   | Access        | Description      |
-| -------- | -------------------------- | ------------- | ---------------- |
-| `GET`    | `/api/products`            | Public        | Get products     |
-| `GET`    | `/api/products/:productId` | Public        | Get one product  |
-| `POST`   | `/api/products`            | Authenticated | Create a product |
-| `PATCH`  | `/api/products/:productId` | Owner/Admin   | Update a product |
-| `DELETE` | `/api/products/:productId` | Owner/Admin   | Delete a product |
+| Method | Endpoint                           | Access     | Description           |
+|--------|------------------------------------|------------|-----------------------|
+| POST   | /tickets                           | Authorized | Create a ticket       |
+| GET    | /                                  | Technician | List all tickets      |
+| GET    | tickets/:ticketId                  | Authorized | Show ticket details   |
+| PUT    | tickets/:ticketId                  | Technician | Update ticket         |
+| DELETE | tickets/:ticketId                  | Authorized | Delete ticket         |
+| POST   | tickets/:ticketId/replies          | Authorized | Create a reply        |
+| DELETE | tickets/:ticketID/replies/:replyId | Authorized | Delete a reply        |
+| GET    | tickets/my-tickets                 | Authorized | List personal tickets |
 
-Have a table for each model and it's endpoints
+### Auth
+
+| Method | Endpoint     | Access     | Description         |
+|--------|--------------|------------|---------------------|
+| POST   | auth/sign-up | Public     | Register an account |
+| POST   | auth/sign-in | Public     | Sign in             |
+| GET    | auth/        | Admin      | Get all users       |
+| GET    | auth/:userId | Admin      | Get one user        |
+| PUT    | auth/:userId | Admin      | Update a user       |
+| DELETE | auth/:userId | Admin      | Delete a user       |
+| GET    | auth/me      | Authorized | User verification   |
+
+
 
 ## Status Codes
 Use these or any other status codes you implemented
@@ -182,25 +215,19 @@ Use these or any other status codes you implemented
 |  `429` | Too many requests                  |
 |  `500` | Unexpected server error            |
 
-## Testing
 
-Run tests:
 
-```bash
-npm test
-```
-
-Tests should use a dedicated test database or an in-memory database.
 
 ## Future Enhancements
-
+1. Email verification for users
+2. Reset password functionality
 
 ## Team Members
 
-| Name         | GitHub           | Responsibilities       |
-| ------------ | ---------------- | ---------------------- |
-| Student Name | [GitHub profile] | Authentication         |
-| Student Name | [GitHub profile] | Product API            |
+| Name             | Github                                    | Responsibilities                            |
+|------------------|-------------------------------------------|---------------------------------------------|
+| Nasser Ebrahim   | https://github.com/nasserebrahim321-cyber | -Authentication -User Model -User Routes    |
+| Mohamed Ali Naji | https://github.com/Mohd-Ali90             | -Ticket Model -Ticket Routes -Documentation |
 
 
 ## Credits

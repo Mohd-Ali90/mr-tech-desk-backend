@@ -3,13 +3,11 @@ const Reply = require('../models/Reply')
 
 async function createTicket(req,res){
     try{
-const {title, description, affectedDevice, email, contactNumber, severity, supportingLink, isApproved, status}=req.body
+const {title, description, affectedDevice, severity, supportingLink, isApproved, status}=req.body
 const newTicket = await Ticket.create({
     title,
     description,
     affectedDevice,
-    email,
-    contactNumber,
     severity,
     supportingLink,
     isApproved,

@@ -1,7 +1,7 @@
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
-const transporter = '';
+// const transporter = '';
 
 async function signUp(req, res) {
   try {
@@ -122,9 +122,9 @@ async function verifyUser(req, res) {
     return res.status(200).json({
       _id: user._id,
       username: user.username,
-      email: user.email,
-      isVerified: user.isVerified,
-      role: user.role,
+      // email: user.email,
+      // isVerified: user.isVerified,
+      // role: user.role,
     });
   } catch (err) {
     console.error(err);

@@ -11,7 +11,7 @@ router.get("/", verifyToken, checkRole.checkAdmin, authController.getAllUsers);
 
 router.get("/me", verifyToken, authController.verifyUser);
 
-router.get("/:userId", verifyToken, checkRole.checkAdmin, authController.getOneUser);
+router.get("/:userId", verifyToken, authController.getOneUser);
 
 router.put("/:userId", verifyToken, checkRole.checkAdmin, authController.updateUser);
 

@@ -10,6 +10,8 @@ router.post('/', verifyToken, standardLimiter, ticketController.createTicket)
 
 router.get('/', verifyToken, checkRole.checkTech, ticketController.getAllTickets)
 
+router.get('/mytickets', verifyToken , ticketController.getMyTickets)
+
 router.get('/:ticketId', verifyToken , ticketController.getOneTicket)
 
 router.put('/:ticketId', verifyToken, checkRole.checkTech , ticketController.updateOneTicket)
@@ -21,6 +23,5 @@ router.post('/:ticketId/replies', verifyToken, standardLimiter, ticketController
 
 router.delete('/:ticketId/replies/:replyId', verifyToken, ticketController.deleteOneReply)
 
-router.get('/my-tickets', verifyToken , ticketController.getMyTickets)
 
 module.exports = router

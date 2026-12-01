@@ -20,6 +20,23 @@ res.status(201).json(newTicket)
 }
 }
 
+async function getMyTickets(req, res) {
+  try {
+    const authorId = req.user._id;
+
+    if (!authorId) {
+      return res.status(401).json({ message: 'Unauthorized: User not found' });
+    }
+
+    const myTickets = await Ticket.find({ author: authorId }).sort({ createdAt: -1 });
+
+    res.status(200).json(myTickets);
+  } catch (err) {
+    console.error('Error fetching tickets:', err);
+    res.status(500).json({ message: 'Server error while retrieving tickets' });
+  }
+}
+
 async function getAllTickets(req,res){
     try {
     const allTickets = await Ticket.find().populate('author')
@@ -120,15 +137,7 @@ async function deleteOneReply(req,res){
     }
 }
 
-async function getMyTickets(req, res){
-    try{
-     const authorId = req.user._id
-     const myTickets = await Ticket.find({author:authorId})
-     res.status(200).json(myTickets)
-    }catch(err){
-    console.log(err)
-    }
-}
+
 
 module.exports = {
     createTicket,

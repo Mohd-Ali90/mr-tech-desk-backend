@@ -67,9 +67,9 @@ if(!foundTicket){
     return res.status(404).json({message:'Ticket Not Found.'})
 }
 
-if(!foundTicket.author.equals(req.user._id)){
-    return res.status(403).json({message:'You Are Not Permitted to Modify This Ticket'})
-}
+// if(!foundTicket.author.equals(req.user._id)){
+//     return res.status(403).json({message:'You Are Not Permitted to Modify This Ticket'})
+// }
 
 const updatedTicket = await Ticket.findByIdAndUpdate(req.params.ticketId,{
     title: req.body.title,

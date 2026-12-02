@@ -2,11 +2,11 @@
 
 const checkRole = {
     checkAdmin(req, res, next) {
-        if (req.user.role !== "admin") { return res.status(403).json({ message: "You are admin, you are not authorized" }); }
+        if (req.user.role !== "admin") { return res.status(403).json({ message: "This page is only permitted for admins." }); }
         next();
     },
     checkTech(req, res, next) {
-        if (req.user.role !== "tech") { return res.status(403).json({ message: "You are not Tech, you are not authorized" }); }
+        if (req.user.role !== "tech") { return res.status(403).json({ message: "This page is only permitted for technicans." }); }
         next();
     }
 }

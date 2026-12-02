@@ -94,13 +94,17 @@ async function deleteOneTicket(req,res){
             return res.status(404).json({message:'Ticket Not Found.'})
         }
 
-        if(!foundTicket.author.equals(req.user._id)){
-            return res.status(403).json({message:'You Are Not Permitted to Delete This Ticket.'})
+        if(foundTicket.author.equals(req.user._id) || req.user.role==="tech" ){
+            // return res.status(403).json({message:'You Are Not Permitted to Delete This Ticket.'})
+          const deletedTicket = await Ticket.findByIdAndDelete(req.params.ticketId)
+        res.sendStatus(204)
         }
 
-        const deletedTicket = await Ticket.findByIdAndDelete(req.params.ticketId)
+         
+        // const deletedTicket = await Ticket.findByIdAndDelete(req.params.ticketId)
+        // res.sendStatus(204)
+        
 
-        res.sendStatus(204)
     }catch(err){
         console.log(err)
     }

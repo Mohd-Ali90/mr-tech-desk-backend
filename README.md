@@ -6,9 +6,9 @@ This repository contains the Node.js, Express and MongoDB backend for **Mr. Tech
 
 ## Related Links
 
-- **Backend API:** Deployed Backend URL
-- **Frontend Application:** Deployed Frontend URL
-- **Frontend Repository:** Frontend Github Repository URL
+- **Backend API:** https://mr-tech-desk-backend.onrender.com/
+- **Frontend Application:** https://mr-tech-desk-frontend.netlify.app/
+- **Frontend Repository:** https://github.com/Mohd-Ali90/mr-tech-desk-frontend
 
 ## Technologies Used
 
@@ -89,8 +89,8 @@ Install:
 ### 1. Clone the repository
 
 ```bash
-git clone BACKEND_REPOSITORY_URL
-cd BACKEND_REPOSITORY_NAME
+git clone https://github.com/Mohd-Ali90/mr-tech-desk-backend
+cd mr-tech-desk-backend
 ```
 
 ### 2. Install dependencies
@@ -167,7 +167,7 @@ http://localhost:3000
 Production:
 
 ```text
-https://your-deployed-api.com
+https://mr-tech-desk-backend.onrender.com/
 ```
 
 ## Endpoints
